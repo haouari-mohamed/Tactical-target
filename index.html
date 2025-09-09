@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactical Sniper Target Grid</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <!-- Custom crosshair cursor -->
+    <div class="crosshair" id="crosshair"></div>
+    
+    <div class="hud-overlay">
+        <div class="mission-header">
+            <h2 class="mission-title">◈ TACTICAL OPERATIONS GRID ◈</h2>
+            <div class="mission-controls">
+                <button onclick="abortMission()" class="abort-btn">
+                    ⚠ ABORT MISSION
+                </button>
+                <div class="mission-status">
+                    <span class="status-indicator"></span>
+                    <span id="missionStatus">AWAITING ORDERS</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="target-grid-container">
+            <div class="grid-border">
+                <table class="tactical-grid" id="tacticalGrid">
+                    <thead>
+                        <tr id="headerRow">
+                            <!-- Headers will be populated by JavaScript -->
+                        </tr>
+                    </thead>
+                    <tbody id="gridBody">
+                        <!-- Grid will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="tactical-info">
+            <div class="info-panel">
+                <div class="targets-acquired">
+                    TARGETS: <span id="targetCount">0</span>
+                </div>
+                <div class="engagement-mode">
+                    MODE: <span id="engagementMode">STANDBY</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
