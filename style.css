@@ -1,0 +1,387 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 255, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            cursor: none;
+            overflow-x: hidden;
+        }
+
+        .crosshair {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 1000;
+            background: 
+                linear-gradient(to right, transparent 14px, #ff0000 14px, #ff0000 16px, transparent 16px),
+                linear-gradient(to bottom, transparent 14px, #ff0000 14px, #ff0000 16px, transparent 16px);
+            border: 2px solid #ff0000;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px #ff0000,
+                inset 0 0 10px rgba(255, 0, 0, 0.3);
+            transition: all 0.1s ease;
+        }
+
+        .hud-overlay {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            cursor: crosshair;
+        }
+
+        .mission-header {
+            background: 
+                linear-gradient(45deg, rgba(0, 255, 0, 0.1), rgba(0, 200, 0, 0.05)),
+                rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 0, 0.3),
+                inset 0 0 20px rgba(0, 255, 0, 0.1);
+        }
+
+        .mission-title {
+            margin: 0 0 15px 0;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 0 10px #00ff00;
+            letter-spacing: 2px;
+        }
+
+        .mission-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .abort-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #ffffff;
+            border: 2px solid #ff0000;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: crosshair;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #ffffff;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+        .abort-btn:hover {
+            background: linear-gradient(45deg, #ff3333, #ff0000);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+        }
+
+        .mission-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .target-grid-container {
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .grid-border {
+            border: 2px solid #00ff00;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 0, 0.4),
+                inset 0 0 30px rgba(0, 255, 0, 0.1);
+        }
+
+        .tactical-grid {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .tactical-grid th {
+            background: linear-gradient(135deg, #003300, #004400);
+            color: #00ff00;
+            padding: 15px 8px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #006600;
+            position: relative;
+            text-shadow: 0 0 5px #00ff00;
+            transition: all 0.3s ease;
+        }
+
+        .tactical-grid th.engagement-zone-vertical {
+            background: linear-gradient(135deg, #330000, #440000);
+            color: #ff0000;
+            text-shadow: 0 0 5px #ff0000;
+            box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .tactical-grid th.recon-zone-vertical {
+            background: linear-gradient(135deg, #333300, #444400);
+            color: #ffff00;
+            text-shadow: 0 0 5px #ffff00;
+        }
+
+        .tactical-grid th.crosshair-column {
+            background: 
+                linear-gradient(135deg, #001100, #002200),
+                linear-gradient(90deg, transparent 45%, #00ff00 50%, transparent 55%);
+            box-shadow: 
+                inset 0 0 20px rgba(0, 255, 0, 0.4),
+                0 0 15px rgba(0, 255, 0, 0.3);
+            animation: crosshairPulse 0.8s ease-in-out;
+        }
+
+        .sector-label {
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .tactical-grid tr {
+            transition: all 0.3s ease;
+        }
+
+        .tactical-grid tr.engagement-zone-horizontal {
+            background: rgba(255, 0, 0, 0.1);
+            box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .tactical-grid tr.recon-zone-horizontal {
+            background: rgba(255, 255, 0, 0.1);
+        }
+
+        .tactical-grid tr.crosshair-row {
+            background: 
+                rgba(0, 255, 0, 0.15),
+                linear-gradient(180deg, transparent 45%, rgba(0, 255, 0, 0.3) 50%, transparent 55%);
+            box-shadow: inset 0 0 15px rgba(0, 255, 0, 0.2);
+            animation: crosshairPulse 0.8s ease-in-out;
+        }
+
+        .tactical-grid tr.crosshair-row .target-cell {
+            border-color: rgba(0, 255, 0, 0.6);
+            box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.1);
+        }
+
+        .target-cell {
+            padding: 0;
+            border: 1px solid #006600;
+            cursor: crosshair;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            background: rgba(0, 0, 0, 0.8);
+            height: 60px;
+        }
+
+        .target-content {
+            padding: 12px 8px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .target-data {
+            font-weight: bold;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .target-cell.in-scope:hover {
+            transform: scale(1.1);
+            background: radial-gradient(circle, rgba(0, 255, 0, 0.3), rgba(0, 100, 0, 0.1));
+            box-shadow: 
+                0 0 20px rgba(0, 255, 0, 0.6),
+                inset 0 0 20px rgba(0, 255, 0, 0.2);
+            border-color: #00ff00;
+            z-index: 10;
+        }
+
+        .target-cell.acquired {
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.4), rgba(150, 0, 0, 0.2));
+            color: #ff0000;
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 25px rgba(255, 0, 0, 0.8),
+                inset 0 0 15px rgba(255, 0, 0, 0.3);
+            border-color: #ff0000;
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+        .target-cell.acquired:hover {
+            transform: scale(1.15);
+            box-shadow: 
+                0 0 35px rgba(255, 0, 0, 1),
+                inset 0 0 25px rgba(255, 0, 0, 0.4);
+        }
+
+        .target-cell.out-of-range {
+            opacity: 0.3;
+            cursor: not-allowed;
+            filter: grayscale(100%);
+        }
+
+        .target-cell.out-of-range:hover {
+            transform: none;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: none;
+        }
+
+        .target-cell.target-acquired {
+            animation: targetLock 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes targetLock {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(5deg); }
+            100% { transform: scale(1.05); }
+        }
+
+        .target-lock {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .lock-indicator {
+            color: #ff0000;
+            font-size: 20px;
+            animation: lockPulse 1s infinite;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        @keyframes lockPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        .targeting-laser {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+            opacity: 0.7;
+            animation: laserSweep 2s infinite;
+        }
+
+        .targeting-laser.horizontal {
+            height: 2px;
+            width: 100%;
+            top: 50%;
+            left: 0;
+        }
+
+        .targeting-laser.vertical {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+            background: linear-gradient(180deg, transparent, #ff0000, transparent);
+        }
+
+        @keyframes laserSweep {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes crosshairPulse {
+            0% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            50% { 
+                transform: scale(1.02);
+                filter: brightness(1.3);
+            }
+            100% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        .tactical-info {
+            display: flex;
+            justify-content: center;
+        }
+
+        .info-panel {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff00;
+            border-radius: 4px;
+            padding: 15px 30px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .targets-acquired, .engagement-mode {
+            font-weight: bold;
+            text-shadow: 0 0 5px #00ff00;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .hud-overlay {
+                padding: 10px;
+            }
+            
+            .tactical-grid {
+                font-size: 11px;
+            }
+            
+            .target-cell {
+                height: 50px;
+            }
+            
+            .mission-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .info-panel {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+   
